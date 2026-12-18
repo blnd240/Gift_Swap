@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giftswap
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: giftswap
+  template:
+    metadata:
+      labels:
+        app: giftswap
+    spec:
+      containers:
+        - name: giftswap
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+          env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: "5000"
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: giftswap-secrets
+                  key: SECRET_KEY
+            - name: FERNET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: giftswap-secrets
+                  key: FERNET_KEY

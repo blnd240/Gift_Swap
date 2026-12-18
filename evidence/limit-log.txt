@@ -1,0 +1,1 @@
+2026-12-13 13:41:07,799 WARNING Rate limit hit on /login from 127.0.0.1

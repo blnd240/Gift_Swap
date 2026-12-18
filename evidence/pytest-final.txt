@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/giftswap/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/admin/giftswap
+collecting ... collected 19 items
+
+tests/test_app.py::test_register_then_login_works PASSED                 [  5%]
+tests/test_app.py::test_wrong_password_is_rejected PASSED                [ 10%]
+tests/test_app.py::test_my_match_redirects_to_login_when_logged_out PASSED [ 15%]
+tests/test_app.py::test_passwords_are_stored_hashed PASSED               [ 21%]
+tests/test_app.py::test_sql_injection_in_login_does_not_log_in PASSED    [ 26%]
+tests/test_app.py::test_invalid_username_is_rejected PASSED              [ 31%]
+tests/test_app.py::test_draw_everyone_gets_one_person_and_not_themselves PASSED [ 36%]
+tests/test_app.py::test_receiver_is_encrypted_in_database PASSED         [ 42%]
+tests/test_app.py::test_member_sees_exactly_one_person PASSED            [ 47%]
+tests/test_app.py::test_rbac_off_member_can_open_admin PASSED            [ 52%]
+tests/test_app.py::test_member_gets_403_on_admin PASSED                  [ 57%]
+tests/test_app.py::test_member_cannot_run_draw PASSED                    [ 63%]
+tests/test_app.py::test_organizer_can_open_admin PASSED                  [ 68%]
+tests/test_app.py::test_csrf_off_forged_post_changes_wishlist PASSED     [ 73%]
+tests/test_app.py::test_csrf_on_forged_post_is_blocked PASSED            [ 78%]
+tests/test_app.py::test_csrf_on_real_form_works PASSED                   [ 84%]
+tests/test_app.py::test_limit_off_allows_many_attempts PASSED            [ 89%]
+tests/test_app.py::test_limit_on_blocks_sixth_attempt PASSED             [ 94%]
+tests/test_app.py::test_limit_on_blocks_even_correct_password PASSED     [100%]
+
+============================== 19 passed in 4.22s ==============================

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My wishlist · Mystery Gift Swap{% endblock %}
+{% block content %}
+{# Edit my own wishlist (the server only ever loads the logged-in user's list) #}
+<div class="card">
+  <h1>My wishlist</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="wishlist">What would you like to get?</label>
+    <textarea id="wishlist" name="wishlist" rows="4" maxlength="300">{{ wishlist }}</textarea>
+    <p class="hint">Up to 300 characters, on one line. Separate ideas with commas,
+      each one becomes a little tag. Allowed: letters, digits, spaces and . , ! ? ' - ( )</p>
+    <button type="submit" class="btn">Save wishlist</button>
+  </form>
+</div>
+{% endblock %}

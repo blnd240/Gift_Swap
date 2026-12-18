@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My match · Mystery Gift Swap{% endblock %}
+{% block content %}
+{% if receiver %}
+  {# Gift reveal: a ribbon on top, the name in big letters, then the wishlist #}
+  <div class="card reveal">
+    <div class="ribbon">🎁 Your secret match</div>
+    <div class="reveal-body">
+      <p class="muted">You are buying a gift for…</p>
+      <h1 class="receiver-name">{{ receiver.username }}</h1>
+
+      <h2>Their wishlist</h2>
+      {% if receiver.wishlist %}
+        {# One chip per idea: split the text at each comma, trim spaces and full stops #}
+        <div class="chips">
+          {% for item in receiver.wishlist.split(",") %}
+            {% if item.strip(" .") %}<span class="chip">{{ item.strip(" .") }}</span>{% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">They haven't written a wishlist yet.</p>
+      {% endif %}
+
+      <p class="muted">🤫 Keep it a secret!</p>
+    </div>
+  </div>
+{% else %}
+  {# No match yet: explain why #}
+  <div class="card">
+    <h1>My match</h1>
+    {% if session.role == "organizer" %}
+      <p>Organizers run the draw but are not part of it.</p>
+    {% else %}
+      <p>The draw hasn't happened yet. Check back soon, and make sure your
+        <a href="{{ url_for('wishlist') }}">wishlist</a> is ready!</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

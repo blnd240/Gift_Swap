@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/giftswap/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/admin/giftswap
+collecting ... collected 13 items
+
+tests/test_app.py::test_register_then_login_works PASSED                 [  7%]
+tests/test_app.py::test_wrong_password_is_rejected PASSED                [ 15%]
+tests/test_app.py::test_my_match_redirects_to_login_when_logged_out PASSED [ 23%]
+tests/test_app.py::test_passwords_are_stored_hashed PASSED               [ 30%]
+tests/test_app.py::test_sql_injection_in_login_does_not_log_in PASSED    [ 38%]
+tests/test_app.py::test_invalid_username_is_rejected PASSED              [ 46%]
+tests/test_app.py::test_draw_everyone_gets_one_person_and_not_themselves PASSED [ 53%]
+tests/test_app.py::test_receiver_is_encrypted_in_database PASSED         [ 61%]
+tests/test_app.py::test_member_sees_exactly_one_person PASSED            [ 69%]
+tests/test_app.py::test_rbac_off_member_can_open_admin PASSED            [ 76%]
+tests/test_app.py::test_member_gets_403_on_admin PASSED                  [ 84%]
+tests/test_app.py::test_member_cannot_run_draw PASSED                    [ 92%]
+tests/test_app.py::test_organizer_can_open_admin PASSED                  [100%]
+
+============================== 13 passed in 4.38s ==============================

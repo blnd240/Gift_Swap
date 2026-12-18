@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mystery Gift Swap{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {# Top bar: app name, links, and the logout button when logged in #}
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">🎁 Mystery Gift Swap</a>
+    <div class="links">
+      {% if session.user_id %}
+        <a href="{{ url_for('my_match') }}">My match</a>
+        <a href="{{ url_for('wishlist') }}">My wishlist</a>
+        {% if session.role == "organizer" %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+        <span class="user">👤 {{ session.username }}</span>
+        <form action="{{ url_for('logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-light">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main>
+    {# Flash messages: green for success, red for errors #}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {# Small footer on every page #}
+  <footer class="footer">Invented data · runs on 127.0.0.1 only</footer>
+</body>
+</html>

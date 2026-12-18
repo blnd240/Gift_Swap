@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin · Mystery Gift Swap{% endblock %}
+{% block content %}
+<h1>Organizer</h1>
+
+{# Two stat boxes side by side: counts only, never who gives to whom #}
+<div class="stats">
+  <div class="stat">
+    <span class="num">{{ members }}</span>
+    members taking part
+  </div>
+  <div class="stat">
+    {% if draw_done %}
+      <span class="num done">Done</span>
+    {% else %}
+      <span class="num">Not yet</span>
+    {% endif %}
+    draw status
+  </div>
+</div>
+
+{# The button that runs the draw #}
+<div class="card">
+  <form action="{{ url_for('draw') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>Shuffle all members and give each one a secret person to buy for.</p>
+    <button type="submit" class="btn">{% if draw_done %}Run the draw again{% else %}Run the draw{% endif %}</button>
+  </form>
+  <p class="hint">At least 3 members are needed. The pairs stay secret, even from you.</p>
+</div>
+{% endblock %}

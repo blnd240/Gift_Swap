@@ -1,0 +1,6 @@
+venv/
+.env
+*.db
+app.log
+__pycache__/
+.pytest_cache/

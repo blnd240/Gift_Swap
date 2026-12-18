@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Register · Mystery Gift Swap{% endblock %}
+{% block content %}
+{% include "how_it_works.html" %}
+
+{# Sign-up form: only username and password, the role is set by the server #}
+<div class="card">
+  <h1>Create an account</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+">
+    <p class="hint">3-20 letters, digits or underscores.</p>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required minlength="8" maxlength="64">
+    <p class="hint">8-64 characters.</p>
+
+    <button type="submit" class="btn">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+{% endblock %}
