@@ -13,4 +13,4 @@ COPY templates ./templates
 COPY static ./static
 
 EXPOSE 5000
-CMD ["sh", "-c", "python seed.py && exec python app.py"]
+CMD ["sh", "-c", "export HOST=0.0.0.0; python seed.py && exec python app.py"]
