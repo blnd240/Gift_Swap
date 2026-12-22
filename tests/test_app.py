@@ -160,6 +160,16 @@ def test_member_sees_exactly_one_person(drawn):
     assert shown[0] != "alan"
 
 
+# ---- One error page for every error ----
+
+
+def test_wrong_method_shows_our_error_page(client):
+    # Opening /logout in the address bar (GET) is not allowed: our own 405 page, not Flask's.
+    response = client.get("/logout")
+    assert response.status_code == 405
+    assert b"That action is not allowed here." in response.data
+
+
 # ---- Step 3: role-based access control (RBAC) ----
 
 
