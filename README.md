@@ -80,16 +80,17 @@ Restart the app after changing `.env`.
 
 The repository includes a GitHub Actions workflow at `.github/workflows/ci.yml`. In GitHub, add an Actions repository secret named `SECRET_KEY` under **Settings → Secrets and variables → Actions**. The workflow exposes it only as an environment variable while running pytest; tests use their own temporary test keys. Never put a real key in a commit.
 
-To demonstrate the collaboration and branch protections, create a public GitHub repository, add your partner under **Settings → Collaborators**, and push this project. Each person should configure their own Git identity locally (`git config user.name` and `git config user.email`), make small commits on a branch, push it, then open a pull request for partner review. In **Settings → Rules → Rulesets**, create an active branch ruleset for `main`, require pull requests with one approval, and require the `pytest` status check. Confirm both contributors appear in the commit history. GitHub account setup, collaborator invitations, repository secrets, rulesets, and real reviews must be completed in GitHub; this archive cannot perform those account actions.
+To demonstrate the collaboration and branch protections, create a public GitHub repository, add your partner under **Settings → Collaborators**, and push this project. Each person should configure their own Git identity locally (`git config user.name` and `git config user.email`), make small commits on a branch, push it, then open a pull request for partner review. In **Settings → Rules → Rulesets**, create an active branch ruleset for `main`, require pull requests with one approval, and require the `pytest` status check. Confirm both contributors appear in the commit history. Collaborators, the repository secret, the ruleset and the reviews are set up on the GitHub website.
 
-For a local Docker run, copy `.env.example` to `.env` and replace both placeholders with generated values (without quotes). Build and run:
+For a local Docker run, copy `.env.example` to `.env` and replace the two key placeholders with generated values (without quotes). Build and run:
 
 ```
 docker build -t myapp:v1 .
 docker run --rm -p 5000:5000 --env-file .env myapp:v1
 ```
 
-Then open http://127.0.0.1:5000. `.dockerignore` keeps `.env`, `.git`, virtual environments, local databases, tests, and evidence out of the image. Check with `docker run --rm myapp:v1 ls -a` (provide the required environment values if the app attempts to start; use `--entrypoint ls` to inspect without starting it).
+Then open http://127.0.0.1:5000. Inside the container the app always listens on `0.0.0.0` (the `HOST` in `.env` is ignored there), and it runs as a normal user, not root.
+`.dockerignore` keeps `.env`, `.git`, virtual environments, local databases, tests, and evidence out of the image. Check with `docker run --rm myapp:v1 ls -a`: there is no `.env` in the list.
 
 To apply the Kubernetes resources to a cluster where `myapp:v1` is available, first create the Secret from your local `.env`, then apply the manifests and forward the service port:
 
@@ -146,7 +147,8 @@ pytest -v
 
 The tests use their own temporary database and log file and their own test keys,
 so they do not need the app to be running and never touch `giftswap.db` or `app.log`.
-They check login, hashing, validation, the draw, encryption, and all three switches (on and off).
+They check login, hashing, validation, the draw, encryption, all three switches (on and off),
+and that errors show our own error page.
 
 ## Evidence
 
