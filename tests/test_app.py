@@ -265,3 +265,7 @@ def test_limit_on_blocks_even_correct_password(client):
     response = try_login(client, PASSWORD)
     assert response.status_code == 429
     assert not is_logged_in(client)
+
+
+def test_broken_on_purpose():
+    assert 1 == 2
