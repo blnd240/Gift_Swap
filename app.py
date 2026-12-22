@@ -134,6 +134,7 @@ ERROR_MESSAGES = {
     400: "The request could not be understood.",
     403: "You are not allowed to do that.",
     404: "That page does not exist.",
+    405: "That action is not allowed here.",
     429: "Too many requests. Please slow down.",
     500: "Something went wrong on our side.",
 }
