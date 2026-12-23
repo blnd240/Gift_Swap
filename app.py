@@ -293,6 +293,14 @@ def admin():
 
 
 # Run the secret draw: shuffle the members and give each one to the next in the circle.
+@app.context_processor
+def show_price_limit():
+    if "user_id" not in session:
+        return {}
+    row = get_db().execute("SELECT price_limit FROM settings WHERE id = 1").fetchone()
+    return {"price_limit": row["price_limit"] if row else ""}
+
+
 @app.route("/admin/price-limit", methods=["POST"])
 @login_required
 @organizer_required
