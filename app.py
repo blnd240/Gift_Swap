@@ -67,6 +67,13 @@ log.addHandler(log_file)
 
 
 # Open one database connection per request and reuse it.
+@app.cli.command("upgrade-db")
+def upgrade_db():
+    """Add missing tables without resetting users or the draw."""
+    with app.open_resource("schema.sql", mode="r", encoding="utf-8") as schema:
+        get_db().executescript(schema.read())
+
+
 def get_db():
     if "db" not in g:
         g.db = sqlite3.connect(app.config["DATABASE"])
