@@ -280,6 +280,16 @@ def test_upgrade_preserves_users_and_settings(client):
     assert query("SELECT price_limit FROM settings")[0]["price_limit"] == "25.50"
 
 
+def test_price_limit_rejects_missing_csrf_token(client, monkeypatch):
+    add_organizer()
+    login(client, "organizer")
+    monkeypatch.setitem(app.config, "WTF_CSRF_ENABLED", True)
+
+    response = client.post("/admin/price-limit", data={"price_limit": "50"})
+    assert response.status_code == 400
+    assert query("SELECT price_limit FROM settings WHERE id = 1") == []
+
+
 def test_price_limit(client):
     app.config["RBAC_ON"] = True
     add_organizer()
