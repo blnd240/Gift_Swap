@@ -11,6 +11,13 @@
 
 /* Page basics */
 * { box-sizing: border-box; }
+.price-notice {
+  background: #145044;
+  color: white;
+  padding: 0.75rem;
+  text-align: center;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -5,6 +5,10 @@ Nobody, not even the organizer, can see the full list of pairs. All data is inve
 
 ## How to run
 
+For an existing database, back it up and run `python -m flask --app app upgrade-db`
+with your existing environment before starting the updated app. This adds the
+settings table without resetting the draw. Skip seeding for existing databases.
+
 You need Python 3.10 or newer. Open a terminal in the project folder.
 
 **1. Create and activate a virtual environment**

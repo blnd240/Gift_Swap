@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  {% if session.user_id and price_limit %}
+    <div class="price-notice">Gift price limit: <strong>${{ price_limit }}</strong></div>
+  {% endif %}
   {# Top bar: app name, links, and the logout button when logged in #}
   <nav class="navbar">
     <a class="brand" href="{{ url_for('index') }}">🎁 Mystery Gift Swap</a>

@@ -19,6 +19,15 @@
   </div>
 </div>
 
+<div class="card">
+  <form action="{{ url_for('set_price_limit') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="price_limit">Gift price limit ($)</label>
+    <input id="price_limit" name="price_limit" type="number" min="0.01" max="9999999.99" step="0.01" required>
+    <button type="submit" class="btn">Save limit</button>
+  </form>
+</div>
+
 {# The button that runs the draw #}
 <div class="card">
   <form action="{{ url_for('draw') }}" method="post">

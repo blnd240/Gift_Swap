@@ -267,6 +267,37 @@ def test_limit_on_blocks_sixth_attempt(client):
     assert try_login(client).status_code == 429
 
 
+def test_upgrade_preserves_users_and_settings(client):
+    add_organizer()
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        db.execute("DROP TABLE settings")
+    runner = app.test_cli_runner()
+    assert runner.invoke(args=["upgrade-db"]).exit_code == 0
+    assert query("SELECT username FROM users")[0]["username"] == "organizer"
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        db.execute("INSERT INTO settings VALUES (1, '25.50')")
+    assert runner.invoke(args=["upgrade-db"]).exit_code == 0
+    assert query("SELECT price_limit FROM settings")[0]["price_limit"] == "25.50"
+
+
+def test_price_limit(client):
+    app.config["RBAC_ON"] = True
+    add_organizer()
+    login(client, "organizer")
+    path = "/admin/price-limit"
+    response = client.post(path, data={"price_limit": "25.5"}, follow_redirects=True)
+    assert b"Gift price limit saved." in response.data
+    for price in ("0", "-1", "1.234", "10000000", "NaN", ""):
+        response = client.post(path, data={"price_limit": price}, follow_redirects=True)
+        assert b"Enter a positive price" in response.data
+    client.post("/logout")
+    assert b"$25.50" not in client.get("/login").data
+    register(client, "alan")
+    assert b"$25.50" in login(client, "alan").data
+    assert client.post(path, data={"price_limit": "99"}).status_code == 403
+    assert query("SELECT price_limit FROM settings")[0]["price_limit"] == "25.50"
+
+
 def test_limit_on_blocks_even_correct_password(client):
     register(client, "alan")
     limiter.enabled = True
