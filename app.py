@@ -4,6 +4,7 @@ import logging
 import os
 import random
 import re
+from decimal import Decimal
 import sqlite3
 from datetime import timedelta
 from functools import wraps
@@ -292,6 +293,23 @@ def admin():
 
 
 # Run the secret draw: shuffle the members and give each one to the next in the circle.
+@app.route("/admin/price-limit", methods=["POST"])
+@login_required
+@organizer_required
+def set_price_limit():
+    price = request.form.get("price_limit", "").strip()
+    if not re.fullmatch(r"[0-9]{1,7}(\.[0-9]{1,2})?", price) or Decimal(price) <= 0:
+        flash("Enter a positive price with up to two decimal places.", "error")
+        return redirect(url_for("admin"))
+    db = get_db()
+    db.execute("INSERT OR REPLACE INTO settings (id, price_limit) VALUES (1, ?)",
+               (format(Decimal(price), ".2f"),))
+    db.commit()
+    log.info("price limit set by %s", session["username"])
+    flash("Gift price limit saved.", "success")
+    return redirect(url_for("admin"))
+
+
 @app.route("/admin/draw", methods=["POST"])
 @login_required
 @organizer_required
